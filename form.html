@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>מילוי טופס</title>
+<style>
+  :root{
+    --bg:#f4f5f7; --card:#fff; --ink:#16181d; --muted:#6b7280;
+    --line:#dfe3e8; --accent:#0b6b3a; --accent2:#0d8348; --bad:#b42318;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+       font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+  main{max-width:640px;margin:0 auto;padding:12px 12px 110px}
+  .top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px 8px;
+       max-width:640px;margin:0 auto}
+  .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+  .stepNo{color:var(--muted);font-size:13px;margin:0 0 6px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:16px;margin-bottom:12px}
+  h1{font-size:21px;margin:0 0 2px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 4px}
+  .intro{font-size:15px;margin:8px 0 0}
+  .hint{color:var(--muted);font-size:13px;margin:4px 0 0}
+  .fld{display:block;margin:0 0 14px}
+  .fld>span{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+  .pair{display:flex;gap:10px}.pair .fld{flex:1}
+  input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:17px;
+       padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input.ltr{direction:ltr;text-align:center;letter-spacing:2px}
+  textarea{min-height:96px;resize:vertical}
+  .bad input,.bad textarea,.bad .seg,.q.bad{border-color:var(--bad)!important;
+       box-shadow:0 0 0 2px rgba(180,35,24,.15)}
+  .err{color:var(--bad);font-size:13px;margin:5px 0 0}
+  .seg{display:flex;gap:8px;flex-wrap:wrap;border:1px solid transparent;border-radius:12px}
+  .seg button{flex:1 1 0;min-width:64px}
+  button,.btn{min-height:50px;padding:10px 14px;font-size:16px;font-family:inherit;
+       border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);
+       cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+  .seg button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .seg button.on.yes{background:#9a3412;border-color:#9a3412}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button.primary:disabled{background:#b9c2bd;border-color:#b9c2bd}
+  .q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;background:#fff}
+  .qh{display:flex;gap:8px;align-items:flex-start}
+  .qn{flex:0 0 auto;min-width:24px;height:24px;border-radius:12px;background:#eef1f4;
+      font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
+  .qt{font-size:15px}
+  .qt b{display:block}
+  .qs{color:var(--muted);font-size:13px;margin:4px 0 0}
+  .qrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .qrow .who{flex:0 0 30%;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .qrow .seg{flex:1}
+  .qrow .seg button{min-height:44px}
+  .fol{margin-top:10px}
+  .fol .fld{margin:0}
+  .note{background:#fff6e5;border:1px solid #f0dcb0;color:#6b4e10;border-radius:10px;
+        padding:9px 11px;font-size:13px;margin-top:9px}
+  .allno{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .allno button{min-height:44px;font-size:15px}
+  details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0 14px;background:#fafbfc}
+  details summary{cursor:pointer;font-weight:600;font-size:14px}
+  details p{font-size:13px;margin:8px 0 0}
+  .agree{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;margin:0 0 16px;
+         padding:12px;border:1px solid var(--line);border-radius:10px}
+  .agree input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+  .padBox{margin:0 0 16px}
+  .padBox>span{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+  canvas.pad{width:100%;aspect-ratio:2.2;max-height:240px;background:#fffdf5;
+       border:2px dashed #c9ced6;border-radius:10px;touch-action:none;display:block}
+  canvas.pad.has{border-style:solid;border-color:var(--accent)}
+  .padRow{display:flex;justify-content:flex-end;margin-top:6px}
+  .padRow button{min-height:0;padding:6px 14px;font-size:14px}
+  .nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:rgba(244,245,247,.96);
+       border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  .nav>div{max-width:640px;margin:0 auto;display:flex;gap:10px}
+  .nav button{flex:1}
+  .nav #nextBtn{flex:2}
+  .pages{display:flex;flex-direction:column;gap:10px}
+  .pg{position:relative;line-height:0;border:1px solid #e3e6ea;border-radius:6px;overflow:hidden;background:#fff}
+  .pg img{width:100%;height:auto;display:block}
+  .pg img.ov{position:absolute;inset:0;height:100%}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .row>*{flex:1 1 auto}
+  .ok{background:#e8f6ee;border:1px solid #bfe3cd;color:#0b5a31;border-radius:10px;padding:12px;font-weight:600}
+  .foot{color:var(--muted);font-size:12px;text-align:center;margin:14px 0 0}
+  .hide{display:none!important}
+  #err{background:#fdecec;border:1px solid #f3c2c2;color:#8a1f1f;border-radius:10px;padding:14px;margin:14px}
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#14161a;--card:#1c1f25;--ink:#eceef2;--muted:#9aa2ae;--line:#2c313a}
+    button,.btn,.q,input[type=text],input[type=tel],textarea{background:#232830;color:var(--ink)}
+    details{background:#1f232a}
+    .qn{background:#2c313a}
+    canvas.pad{background:#f7f7f2}
+    .note{background:#332a14;border-color:#5c4a1f;color:#e8d3a0}
+    .ok{background:#12321f;border-color:#1f5c38;color:#a7e0bd}
+    .nav{background:rgba(20,22,26,.96)}
+  }
+</style>
+</head>
+<body>
+<div id="loading" style="padding:30px;text-align:center;color:#6b7280">טוען את הטופס...</div>
+<div id="err" class="hide"></div>
+<div id="app" class="hide">
+  <div class="top">
+    <p class="stepNo" id="stepNo"></p>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+  <main id="main"></main>
+  <div class="nav" id="nav"><div>
+    <button id="backBtn">הקודם</button>
+    <button id="nextBtn" class="primary">הבא</button>
+  </div></div>
+</div>
+<script type="module" src="form.js?v=1"></script>
+</body>
+</html>
